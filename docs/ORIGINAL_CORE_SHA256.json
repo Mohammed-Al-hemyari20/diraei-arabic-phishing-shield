@@ -1,0 +1,15 @@
+{
+  "app/models/training_evaluation_report_v1.3.json": "fef718628418ea0a48b1b044567b5552f41f97754a4212abd7334dbbc76efddf",
+  "app/models/diraei_portable_model_v1.3.json.gz": "8806c7b9db7e1e7bd31e0b0ea964779f8f64b34c59a4797a9157cc029b074d5b",
+  "app/data/rules.json": "15b673b3e7109cdd41c550d7d5ad2774482c7a5fd5c901864606ad4cbca51c24",
+  "app/engine/pipeline.py": "a58fffb566f2ac4f3224a6057a79d56ffd9f6a8e3a443433c3c1b8fb830795ae",
+  "app/engine/ml_classifier.py": "91c29c1850ac5b70ee076680dd97d7ab65c063a7020b710a505937a9bcb1dc60",
+  "app/engine/explanation.py": "0990f41fe86e8a40a8426f0296ab919334e4c9eacd75963eb7f44ece1bd51663",
+  "app/engine/risk_engine.py": "dfd88edcfa6a2b635ce89a3636153b9021d4d2dd37183285aaf21c65486a641f",
+  "app/engine/evidence.py": "e6853a6c8f30c953ecc38e3a53235fc1ecf9d46132ef5e37a1077f01f745e1ed",
+  "app/engine/__init__.py": "fc68736040ce20ee222bb9ff4bb3a9fe0b9d4b66a40d33b1353d77752234f6bd",
+  "app/analyzers/url_analyzer.py": "0572a947b8aaf2b5ecbf5af18beaa7ed5ba09493d584c3c13ada70f0ac56a716",
+  "app/analyzers/url_extractor.py": "2c70e84a86a60c757f37db55eb10823a4239e43e1481c6cb699c084c3df67902",
+  "app/analyzers/text_analyzer.py": "5196d05cf209c6af9314fd73f73036ba018ff086ce510d21d3d2d6393045a90b",
+  "app/analyzers/__init__.py": "fc68736040ce20ee222bb9ff4bb3a9fe0b9d4b66a40d33b1353d77752234f6bd"
+}

@@ -1,0 +1,272 @@
+{
+  "version": "1.3",
+  "description": "Diraei — Arabic Phishing Shield (درعي — درع التصيد العربي) — Explainable Rule & Indicator Dictionary v1.3 (Arabic + English + Mixed)",
+  "safety_policy": {
+    "no_network_calls": true,
+    "never_display_raw_percentage": true,
+    "allowed_risk_levels": [
+      "low",
+      "medium",
+      "high",
+      "inconclusive"
+    ]
+  },
+  "text_rules": [
+    {
+      "category": "sensitive_info_request",
+      "indicator": "otp_or_pin_request",
+      "name_ar": "طلب رمز تحقق أو رقم سري أو بيانات بطاقة",
+      "severity": "high",
+      "weight": 4,
+      "patterns": [
+        "(?:ارسل|اعطني|ابعتلنا|ادخل|تحديث|تاكيد|تزويدنا).{0,35}(?:رمز التحقق|كود التفعيل|الرقم السري|كلمه المرور|بيانات البطاقه|رقم البطاقه|الكود|pin|cvv|otp)",
+        "(?:اعد ارساله|ارسل لي).{0,25}(?:رمز|كود|الكود).{0,25}(?:ارقام|تفعيل|الرساله|الان)",
+        "(?:ادخال|لادخال).{0,15}كلمه المرور",
+        "بطاقات هدايا.{0,30}(?:الاكواد|فورا)",
+        "انتهت صلاحيه كلمه المرور.{0,40}(?:تجديد|تسجيل الدخول)",
+        "(?:send|reply|share|enter|verify|confirm|provide).{0,35}(?:otp|verification code|password|pin|cvv|card number|credit card|bank details)"
+      ],
+      "negative_guards": [
+        "لا تشارك.{0,25}(?:الرمز|بيانات)",
+        "لن يطلب.{0,35}(?:كلمه المرور|رمز|بيانات|معلومات)",
+        "لا يطلب.{0,25}(?:رمز التحقق|كلمه المرور|اي رسوم)",
+        "لا يتطلب.{0,25}تغيير كلمه المرور",
+        "لا تقم بمشاركه.{0,25}بيانات",
+        "اذا كنت انت.{0,25}فتجاهل هذه الرساله",
+        "(?:never ask|do not share|don't share|will never request).{0,35}(?:password|otp|code|pin|card)"
+      ],
+      "description_ar": "طلب مباشر لإرسال أو إدخال رمز تحقق (OTP) أو كلمة مرور أو بيانات بطاقة بنكية."
+    },
+    {
+      "category": "sensitive_info_request",
+      "indicator": "credential_or_account_verify",
+      "name_ar": "طلب تأكيد أو تحديث بيانات الحساب/الهوية",
+      "severity": "medium",
+      "weight": 2,
+      "patterns": [
+        "(?:تاكيد|تحديث|التحقق من|ادخل).{0,30}(?:بياناتك|معلوماتك|حسابك|هويتك|بطاقتك|التفاصيل|صندوق البريد)",
+        "(?:تجديد|ترقيه|اعاده تنشيط).{0,30}(?:حسابك|صندوق البريد|المساحه|تخزين بريدك|كلمه المرور)",
+        "تسجيل الدخول.{0,35}(?:للتحقق|لتجديد|لاستعاده|للترقيه|لعرض المستند|الي حسابك|باستخدام بريدك)",
+        "تنزيل.{0,25}(?:روتين|مرفق|ملف فاتوره)",
+        "(?:مساحه تخزين بريدك|تجاوز صندوق البريد|سعه صندوق البريد|حد التخزين|ترحيل جميع حسابات البريد)",
+        "(?:verify|update|confirm|reactivate|validate).{0,25}(?:your account|account details|your identity|mailbox|login credentials)"
+      ],
+      "negative_guards": [
+        "لا تشارك",
+        "لن يطلب",
+        "لا نطلب",
+        "من بوابه الجامعه مباشره",
+        "من داخل التطبيق الرسمي",
+        "اذا كنت انت.{0,25}فتجاهل هذه الرساله",
+        "(?:never ask|do not share|official branch)"
+      ],
+      "description_ar": "حثّ المستلم على تحديث بيانات الحساب أو الهوية أو ترقية سعة صندوق البريد."
+    },
+    {
+      "category": "threat",
+      "indicator": "account_suspension_or_legal_threat",
+      "name_ar": "تهديد بإيقاف الحساب أو إجراء قانوني",
+      "severity": "high",
+      "weight": 3,
+      "patterns": [
+        "(?:سيتم|تم|فسيتم|بيتوقف|يتقفل|سيؤدي.{0,25}الي انهاء).{0,25}(?:ايقاف|حظر|حضر|تجميد|اغلاق|تعليق|فصل|حذف|قفل|انهاء)?\\s*(?:حسابك|بطاقتك|شريحه|رسائلك|خدماتك|الرقم|اسم المستخدم)",
+        "حسابك\\s+(?:بيتوقف|سيتم ايقافه|تم حظره|مغلق|موقوف)",
+        "(?:انذار اخير|امر قضائي|امر بالتنفيذ|امر حجز|مخالفه مروريه|مضاعفه الغرامه|المنع من السفر|القائمه السوداء|نظام التنفيذ)",
+        "فيديو.{0,30}(?:اصدقائك|حياتك الاجتماعيه)",
+        "(?:account|card|access).{0,25}(?:has been suspended|will be suspended|will be closed|locked|terminated|restricted|deactivated)",
+        "(?:avoid closure|legal action|final warning|unusual activity)"
+      ],
+      "negative_guards": [
+        "لتفادي تراكم الفواتير"
+      ],
+      "description_ar": "استخدام التخويف بإيقاف الحساب أو البطاقة أو فرض غرامة أو إجراء قضائي."
+    },
+    {
+      "category": "urgency",
+      "indicator": "time_pressure",
+      "name_ar": "ضغط زمني واستعجال",
+      "severity": "medium",
+      "weight": 2,
+      "patterns": [
+        "(?:خلال|في اقل من|اخر).{0,18}(?:ساعه|ساعتين|ساعات|دقائق|دقيقه|نصف ساعه|24 ساعه|48 ساعه|72 ساعه|خمسه ايام|اليوم)",
+        "(?:عاجل جدا|فورا|في الحال|قبل انتهاء المهله|اخر فرصه|الفرصه الاخيره|باسرع وقت|سارع بالتسجيل|سارع بادخال|الليله|الان سريع)",
+        "(?:urgent|immediately|within \\d+ hours|within \\d+ minutes|act now|last chance|expires today)"
+      ],
+      "negative_guards": [
+        "الاتصال فورا بالرقم الموحد المطبوع خلف بطاقتك",
+        "مكتب القسم",
+        "النسخه الورقيه شخصيا"
+      ],
+      "description_ar": "فرض مهلة زمنية ضيقة لتقليل فرصة التحقق المستقل."
+    },
+    {
+      "category": "impersonation",
+      "indicator": "bank_or_authority_impersonation",
+      "name_ar": "ذكر/انتحال بنك أو محفظة أو جهة رسمية",
+      "severity": "medium",
+      "weight": 2,
+      "patterns": [
+        "(?:مصرفك|حسابك البنكي|بطاقه الصراف|بطاقتك البنكيه|المحفظه الالكترونيه|خدمه عملاء المحفظه|موظف محفظه|محفظه جيب|ون كاش|كريمي|paypal|visa|microsoft 365|outlook web app|google account|dhl|فيديكس|ارامكس|netflix|stripe)",
+        "(?:صندوق النقد الدولي|الامم المتحده|برنامج الاغذيه|الاداره العامه للمرور|بلاغ قضائي|مسؤول الخادم|مسؤول البريد|تنبيه خادم البريد|مركز الدعم الفني|مكتب مدير الويب|فريق الامن)",
+        "(?:your bank|security alert|bank security|customer support|it helpdesk|tax authority|delivery service)"
+      ],
+      "negative_guards": [
+        "زياره اقرب فرع",
+        "التطبيق الرسمي",
+        "موقع الجامعه الرسمي",
+        "مبني الوزاره"
+      ],
+      "description_ar": "ادعاء الصدور عن بنك أو محفظة أو جهة حكومية أو شركة تقنية/شحن معروفة."
+    },
+    {
+      "category": "reward_lure",
+      "indicator": "prize_or_lottery_lure",
+      "name_ar": "إغراء بجائزة أو سحب",
+      "severity": "medium",
+      "weight": 2,
+      "patterns": [
+        "(?:فزت|ربحت|فاز|كسبت).{0,25}(?:جائزه|جايزه|مليون|كاش|مبلغ|شاشه|سياره)",
+        "(?:اختيار رقمك|السحب العشوائي|المسابقه الكبري|سحب المليون)",
+        "(?:you have won|congratulations.{0,25}prize|claim your reward|lottery winner)"
+      ],
+      "negative_guards": [
+        "حفل الختام",
+        "حضوريا",
+        "نقاط الولاء"
+      ],
+      "description_ar": "وعد غير متوقع بالفوز بجائزة نقدية أو عينية."
+    },
+    {
+      "category": "aid_lure",
+      "indicator": "humanitarian_aid_lure",
+      "name_ar": "إغراء بمساعدات نقدية أو منح طارئة",
+      "severity": "medium",
+      "weight": 2,
+      "patterns": [
+        "(?:مساعدات|المساعدات|القسائم النقديه|منحه ماليه|دعم نقدي).{0,35}(?:دولار|ريال|الاسر|اسره|العائلات|سارع|سجل الان|التسجيل)"
+      ],
+      "negative_guards": [
+        "مقر المؤسسه",
+        "موقع الجامعه الرسمي",
+        "مبني الوزاره"
+      ],
+      "description_ar": "استغلال عروض المساعدات النقدية أو الغذائية لاستدراج بيانات المستلم."
+    },
+    {
+      "category": "job_lure",
+      "indicator": "easy_remote_job_lure",
+      "name_ar": "إغراء بوظيفة سريعة الأجر من الهاتف",
+      "severity": "medium",
+      "weight": 2,
+      "patterns": [
+        "(?:عمل من المنزل|العمل من الجوال|العمل من المنزل|دوام جزئي).{0,40}(?:دولار|جنيه|ريال|يوميا|اسبوعيا|بدون خبره|دون شروط)",
+        "كسب.{0,20}(?:في اليوم|يوميا|اسبوعيا)",
+        "الاعجاب بالفيديوهات",
+        "(?:work from home|earn \\$?\\d+.{0,15}daily|no experience needed)"
+      ],
+      "negative_guards": [
+        "عدم وجود اي رسوم",
+        "مقر الشركه الرئيسي",
+        "صفحه الوظائف في موقع الشركه"
+      ],
+      "description_ar": "وعد بدخل مرتفع من مهام بسيطة عبر الهاتف دون شروط واضحة."
+    },
+    {
+      "category": "funding_lure",
+      "indicator": "advance_fee_or_guaranteed_profit",
+      "name_ar": "إغراء بتمويل ضخم أو رسوم مسبقة أو صفقة مالية مريبة",
+      "severity": "high",
+      "weight": 3,
+      "patterns": [
+        "(?:مليون|ملايين).{0,25}(?:دولار|يورو).{0,40}(?:حساب|وديعه|وريث|تقاسم|استلام|تحويل|نيابه عنا)",
+        "(?:ارباح مضمونه|تمويل.{0,25}بدون فوائد|حواله معلقه|شريك اجنبي|50/50|بطاقه الصراف الالي.{0,20}مليون|الافراج الفعلي عن الاموال|الصفقه شرعيه بنسبه 100|ضابط جمارك)",
+        "(?:رسوم|مصاريف).{0,25}(?:جمركيه|التخليص|الشحن|التوصيل|فتح الملف|التامين|التوثيق|التاخير).{0,35}(?:دولار|جنيه|ريال|درهم|ادفع|سدد|حول|الدفع|تاكيد)",
+        "(?:طرد بانتظار التسليم.{0,30}تاكيد دفعه|رصيد سلبي قدره)",
+        "(?:customs fee|delivery fee|processing fee|guaranteed profit|wire transfer urgently|gift cards)"
+      ],
+      "negative_guards": [
+        "لا توجد اي رسوم",
+        "عدم وجود اي رسوم"
+      ],
+      "description_ar": "طلب رسوم مسبقة أو تسديد رصيد مفاجئ أو وعد بتحويل مبالغ ضخمة/أرباح مضمونة."
+    },
+    {
+      "category": "off_platform_contact",
+      "indicator": "off_platform_or_secrecy",
+      "name_ar": "توجيه للتواصل خارج القنوات الرسمية أو طلب السرية",
+      "severity": "medium",
+      "weight": 2,
+      "patterns": [
+        "(?:راسلنا|تواصل معنا|راسل المديره|ارسل.{0,20}علي).{0,25}(?:واتساب|تيليجرام|telegram|تليجرام|فايبر)",
+        "(?:سري وعاجل|الطلب السري جدا|لا تخبر احدا|تعامل مع هذه المعلومات بسريه|من رقمي الخاص|دون اي اثر)",
+        "(?:contact us on telegram|message me on whatsapp|keep this confidential|do not tell anyone)"
+      ],
+      "negative_guards": [],
+      "description_ar": "نقل التواصل إلى قنوات غير رسمية (واتساب/تيليجرام) أو اشتراط السرية."
+    },
+    {
+      "category": "benign_context",
+      "indicator": "safety_or_official_channel_cue",
+      "name_ar": "مؤشر سياق وقائي/رسمي (يخفض الاشتباه)",
+      "severity": "benign",
+      "weight": -3,
+      "patterns": [
+        "(?:لا تشارك هذا الرمز|لا تشارك.{0,15}الرمز|لن يطلب منكم كلمه المرور|لن تطلب.{0,25}معلومات شخصيه حساسه)",
+        "(?:الغاء الاشتراك من هذه النشره|لعرض هذا البريد في متصفحك|اعرض هذا البريد الالكتروني في متصفحك|لمشاهده نسخه الويب)",
+        "(?:لا توجد اي رسوم اضافيه|التوظيف لدينا مجاني بالكامل|عدم وجود اي رسوم تقديم|لا يلزم اتخاذ اي اجراء منك الان)",
+        "(?:اذا كنت انت.{0,25}فتجاهل هذه الرساله)",
+        "(?:never ask for your password|do not share this code|no action is required)"
+      ],
+      "negative_guards": [],
+      "description_ar": "وجود تنبيه أمني صريح بعدم مشاركة البيانات أو سياق نشرة/إشعار رسمي لا يطلب إجراءً خطراً."
+    }
+  ],
+  "url_rules": {
+    "shorteners": [
+      "bit.ly",
+      "tinyurl.com",
+      "shorturl.at",
+      "t.co",
+      "rb.gy",
+      "is.gd",
+      "ow.ly",
+      "armx.me"
+    ],
+    "suspicious_tlds": [
+      ".xyz",
+      ".top",
+      ".site",
+      ".tk",
+      ".ml",
+      ".cf",
+      ".ga",
+      ".gq",
+      ".cc",
+      ".co.nf",
+      ".online",
+      ".info"
+    ],
+    "messaging_redirect_domains": [
+      "t.me",
+      "wa.me",
+      "chat.whatsapp.com"
+    ],
+    "brand_keywords": [
+      "paypal",
+      "microsoft",
+      "office365",
+      "outlook",
+      "google",
+      "aramex",
+      "dhl",
+      "fedex",
+      "visa",
+      "bank",
+      "moj",
+      "madrasati",
+      "apple",
+      "netflix",
+      "stripe"
+    ]
+  }
+}

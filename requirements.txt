@@ -1,0 +1,4 @@
+# Runtime dependencies (lightweight & fast install — zero sklearn/pickle dependency!)
+fastapi>=0.111.0,<1
+uvicorn[standard]>=0.30.0,<1
+pydantic>=2.7.0,<3
